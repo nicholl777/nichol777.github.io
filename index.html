@@ -1,228 +1,354 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nicho Bayu | Engineer Portfolio</title>
+
+<title>Nicho Bayu | Portfolio</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
 
-body{
-    background:#0b0c10;
-    color:#eaeaea;
-    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
-    overflow-x:hidden;
+:root{
+    --bg:#0f1115;
+    --card:#171a21;
+    --border:#272b34;
+    --text:#ffffff;
+    --muted:#9ea3ad;
 }
 
-/* soft glow background */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
 body::before{
     content:"";
     position:fixed;
-    width:100%;
-    height:100%;
+    inset:0;
     background:
-        radial-gradient(circle at 20% 10%, rgba(0,200,255,0.08), transparent 40%),
-        radial-gradient(circle at 80% 30%, rgba(120,120,255,0.06), transparent 40%);
+    radial-gradient(circle at top, rgba(255,255,255,.08), transparent 40%);
     z-index:-1;
 }
 
-/* container */
-.container{
-    max-width:900px;
+.container-custom{
+    max-width:1000px;
+    margin:auto;
+    padding:70px 20px;
 }
 
-/* PROFILE */
+/* HERO */
+
 .profile-img{
-    width:110px;
-    height:110px;
+    width:120px;
+    height:120px;
     border-radius:50%;
     object-fit:cover;
-    border:1px solid rgba(255,255,255,0.2);
-    box-shadow:0 0 20px rgba(0,200,255,0.15);
-    transition:0.3s;
+    border:2px solid rgba(255,255,255,.1);
 }
 
-.profile-img:hover{
-    transform:scale(1.05);
+.hero-title{
+    font-size:3rem;
+    font-weight:700;
+    margin-top:20px;
 }
 
-/* TITLE */
-.title{
-    font-weight:600;
-    letter-spacing:0.5px;
+.hero-sub{
+    color:var(--muted);
+    font-size:1.1rem;
 }
 
-/* CARD PREMIUM */
+.hero-desc{
+    color:var(--muted);
+}
+
+/* BUTTON */
+
+.btn-apple{
+    border:1px solid var(--border);
+    color:#fff;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:14px;
+    transition:.2s;
+}
+
+.btn-apple:hover{
+    background:#fff;
+    color:#000;
+}
+
+/* CARD */
+
 .card-pro{
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius:16px;
-    backdrop-filter: blur(14px);
-    transition:0.25s ease;
-    padding:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:24px;
+    transition:.25s;
 }
 
 .card-pro:hover{
-    transform: translateY(-5px);
-    border-color: rgba(0,200,255,0.25);
-    box-shadow:0 10px 30px rgba(0,200,255,0.08);
+    transform:translateY(-4px);
 }
 
-/* BADGE */
-.badge-pro{
-    background: rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.1);
-    color:#dcdcdc;
-    padding:6px 10px;
-    border-radius:10px;
-    font-size:12px;
-    margin:3px;
-    display:inline-block;
-}
-
-/* BUTTON PREMIUM */
-.btn-pro{
-    border:1px solid rgba(255,255,255,0.2);
-    color:#eaeaea;
-    border-radius:25px;
-    padding:8px 18px;
-    font-size:14px;
-    text-decoration:none;
-    transition:0.25s;
-    display:inline-block;
-}
-
-.btn-pro:hover{
-    background:#fff;
-    color:#000;
-    transform:translateY(-2px);
-}
-
-/* SECTION TITLE */
 .section-title{
-    font-size:12px;
-    letter-spacing:2px;
-    color:#9aa0a6;
-    margin-bottom:12px;
+    font-size:1.2rem;
+    font-weight:600;
+    margin-bottom:20px;
 }
 
-/* TEXT */
-.subtext{
-    color:#a0a0a0;
+.badge-tech{
+    display:inline-block;
+    background:#20242d;
+    border:1px solid #303540;
+    padding:8px 12px;
+    border-radius:12px;
+    margin:4px;
     font-size:14px;
-    line-height:1.6;
 }
 
-/* spacing fix */
-.mb-4{
-    margin-bottom:18px !important;
+.stat-number{
+    font-size:2rem;
+    font-weight:700;
+}
+
+.muted{
+    color:var(--muted);
+}
+
+.project-title{
+    font-size:1.05rem;
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.footer{
+    text-align:center;
+    color:var(--muted);
+    margin-top:40px;
 }
 
 </style>
 </head>
-
 <body>
 
-<div class="container py-5">
+<div class="container-custom">
 
 <!-- HERO -->
+
 <div class="text-center mb-5">
 
-    <img src="profile.jpg" class="profile-img mb-3">
+    <img src="profile.jpg" class="profile-img">
 
-    <h2 class="title">Nicho Bayu</h2>
+    <h1 class="hero-title">Nicho Bayu</h1>
 
-    <p class="subtext">
-        IoT Engineer • Embedded Systems • Web Developer
+    <p class="hero-sub">
+        PHP Developer • IoT Engineer • Embedded Systems
     </p>
 
-    <p style="color:#7f8c8d;">
-        Building real-world systems from hardware to software
+    <p class="hero-desc">
+        Building real-world systems from hardware to software.
     </p>
 
-    <div class="mt-3 d-flex justify-content-center gap-2">
+    <div class="d-flex justify-content-center gap-2 flex-wrap mt-4">
 
-        <a href="https://instagram.com/nichollzn" target="_blank" class="btn-pro">
-            Instagram
+        <a href="https://instagram.com/nichollzn"
+           target="_blank"
+           class="btn-apple">
+           Instagram
         </a>
 
-        <a href="https://github.com/nichol777" target="_blank" class="btn-pro">
-            GitHub
+        <a href="https://github.com/nichol777"
+           target="_blank"
+           class="btn-apple">
+           GitHub
         </a>
 
+    </div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card-pro text-center">
+            <div class="stat-number">10+</div>
+            <div class="muted">Projects Built</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-pro text-center">
+            <div class="stat-number">PHP</div>
+            <div class="muted">Primary Stack</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-pro text-center">
+            <div class="stat-number">ESP32</div>
+            <div class="muted">IoT Specialist</div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-pro text-center">
+            <div class="stat-number">MTCNA</div>
+            <div class="muted">MikroTik Certified</div>
+        </div>
     </div>
 
 </div>
 
 <!-- ABOUT -->
+
 <div class="card-pro mb-4">
 
-    <div class="section-title">ABOUT</div>
+<h3 class="section-title">About</h3>
 
-    <div class="subtext">
-        Informatics Engineering student focused on IoT systems, embedded development,
-        web engineering, cybersecurity, and automation systems.
-        Experienced building real-world solutions from hardware to web dashboard systems.
-    </div>
+<p class="muted">
+Informatics Engineering student with a strong focus on PHP Development,
+Internet of Things (IoT), Embedded Systems, and Automation Systems.
+Experienced in building real-world projects using ESP32, Laravel, MySQL,
+Firebase, RFID, Fingerprint Authentication, and Sensor Integration.
+</p>
+
+<p class="muted">
+Informatics Engineering student with knowledge in networking,
+MikroTik configuration, computer systems, and hardware integration.
+Holder of MikroTik certification and actively exploring Cyber Security,
+Mobile Development, and Software Engineering.
+</p>
+
+<p class="muted mb-0">
+Also active in videography, video editing, content creation, and event
+documentation for various campus and external activities. Passionate
+about technology, motorcycles, creative media, and continuous learning.
+</p>
 
 </div>
 
-<!-- SKILLS -->
+<!-- TECH STACK -->
+
 <div class="card-pro mb-4">
 
-    <div class="section-title">SKILLS</div>
+<h3 class="section-title">Tech Stack</h3>
 
-    <span class="badge-pro">Laravel</span>
-    <span class="badge-pro">PHP</span>
-    <span class="badge-pro">MySQL</span>
-    <span class="badge-pro">ESP32</span>
-    <span class="badge-pro">IoT</span>
-    <span class="badge-pro">Embedded</span>
-    <span class="badge-pro">RFID</span>
-    <span class="badge-pro">Cyber Security</span>
-    <span class="badge-pro">Figma</span>
-    <span class="badge-pro">Arduino</span>
-    <span class="badge-pro">Firebase</span>
-    <span class="badge-pro">C++</span>
-    
+<span class="badge-tech">PHP</span>
+<span class="badge-tech">Laravel</span>
+<span class="badge-tech">MySQL</span>
+<span class="badge-tech">Firebase</span>
+<span class="badge-tech">Flutter</span>
+<span class="badge-tech">ESP32</span>
+<span class="badge-tech">RFID</span>
+<span class="badge-tech">Fingerprint</span>
+<span class="badge-tech">HC-SR04</span>
+<span class="badge-tech">Blynk</span>
+<span class="badge-tech">MikroTik</span>
+<span class="badge-tech">Cyber Security</span>
+
+</div>
+
+<!-- SOFTWARE -->
+
+<div class="card-pro mb-4">
+
+<h3 class="section-title">Software & Tools</h3>
+
+<span class="badge-tech">VS Code</span>
+<span class="badge-tech">Arduino IDE</span>
+<span class="badge-tech">Wokwi</span>
+<span class="badge-tech">Cirkit Designer</span>
+<span class="badge-tech">Figma</span>
+<span class="badge-tech">GitHub</span>
+<span class="badge-tech">Firebase</span>
+<span class="badge-tech">Bootstrap</span>
+<span class="badge-tech">Chart.js</span>
+<span class="badge-tech">XAMPP</span>
+<span class="badge-tech">CapCut</span>
 
 </div>
 
 <!-- PROJECTS -->
+
 <div class="card-pro mb-4">
 
-    <div class="section-title">PROJECTS</div>
+<h3 class="section-title">Featured Projects</h3>
 
-    <div class="mb-3">
-        <b>Fingerprint Attendance System</b>
-        <div class="subtext">ESP32 + Web Dashboard real-time monitoring system</div>
-    </div>
+<div class="mb-4">
+<div class="project-title">Fingerprint Attendance System</div>
+<div class="muted">ESP32 attendance system with web dashboard monitoring.</div>
+</div>
 
-    <div class="mb-3">
-        <b>Smart Motorcycle Security</b>
-        <div class="subtext">Fingerprint-based vehicle security system</div>
-    </div>
+<div class="mb-4">
+<div class="project-title">Smart Motorcycle Security</div>
+<div class="muted">Fingerprint-based motorcycle security system.</div>
+</div>
 
-    <div class="mb-3">
-        <b>RFID Smart Door Lock</b>
-        <div class="subtext">IoT access control system using RFID</div>
-    </div>
+<div class="mb-4">
+<div class="project-title">RFID Smart Door Lock</div>
+<div class="muted">IoT access control system using RFID.</div>
+</div>
 
-    <div class="mb-3">
-        <b>Concert Ticket System</b>
-        <div class="subtext">Laravel-based ticket booking system</div>
-    </div>
+<div class="mb-4">
+<div class="project-title">Flood Early Warning System</div>
+<div class="muted">Water level monitoring using HC-SR04 with WhatsApp notifications.</div>
+</div>
 
-    <div>
-        <b>Water Monitoring System</b>
-        <div class="subtext">Sensor-based IoT monitoring dashboard</div>
-    </div>
+<div class="mb-4">
+<div class="project-title">Smart Trash Bin Automation</div>
+<div class="muted">Automatic trash bin using dual ultrasonic sensors.</div>
+</div>
 
+<div class="mb-4">
+<div class="project-title">Water Pressure Monitoring System</div>
+<div class="muted">Real-time monitoring dashboard for water pressure.</div>
+</div>
+
+<div class="mb-4">
+<div class="project-title">Concert Ticket Booking System</div>
+<div class="muted">Laravel-based ticket booking application.</div>
+</div>
+
+<div>
+<div class="project-title">Fishing Mobile Application</div>
+<div class="muted">Flutter-based application for fishing enthusiasts.</div>
+</div>
+
+</div>
+
+<!-- CERTIFICATION -->
+
+<div class="card-pro">
+
+<h3 class="section-title">Certification</h3>
+
+<p class="muted mb-0">
+✓ MikroTik Certified<br>
+✓ IoT & Embedded Systems Projects<br>
+✓ Web Development & Automation Projects
+</p>
+
+</div>
+
+<div class="footer">
+    © 2026 Nicho Bayu
 </div>
 
 </div>
 
 </body>
 </html>
+```
